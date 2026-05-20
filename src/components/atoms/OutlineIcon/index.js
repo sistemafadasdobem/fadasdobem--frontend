@@ -1,0 +1,1 @@
+export { OutlineIcon } from './OutlineIcon';

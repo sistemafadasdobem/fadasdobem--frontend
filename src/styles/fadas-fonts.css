@@ -1,0 +1,5 @@
+:root {
+  --font-display: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --font-editorial: var(--font-lora), 'Lora', Georgia, serif;
+  --font-body: var(--font-lato), 'Lato', system-ui, sans-serif;
+}

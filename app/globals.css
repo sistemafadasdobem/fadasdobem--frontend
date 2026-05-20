@@ -1,0 +1,192 @@
+@import '../src/styles/fadas-tokens.css';
+@import '../src/styles/fadas-fonts.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  color: var(--red);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--red-dark);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Prose do artigo */
+.article p {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--text-body);
+  margin: 0 0 20px;
+}
+
+.article h2 {
+  font-family: var(--font-editorial);
+  font-size: var(--h2-size);
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 48px 0 14px;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.article h2::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.article h3 {
+  font-family: var(--font-editorial);
+  font-size: var(--h3-size);
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 36px 0 12px;
+  line-height: 1.3;
+}
+
+.article h4 {
+  font-family: var(--font-editorial);
+  font-size: clamp(16px, 1.8vw, 18px);
+  font-weight: 600;
+  color: var(--green-deep);
+  margin: 28px 0 10px;
+  line-height: 1.3;
+}
+
+.article a:not(.pill):not(.btn):not(.tag) {
+  color: var(--green-deep);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.article a:not(.pill):not(.btn):not(.tag):hover {
+  color: var(--red);
+  border-bottom-color: var(--gold);
+}
+
+.article ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 24px;
+}
+
+.article ul li {
+  position: relative;
+  padding: 6px 0 6px 28px;
+  color: var(--text-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.article ul li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  color: var(--gold-deep);
+  font-size: 12px;
+}
+
+.article ol {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 24px;
+  counter-reset: ol-counter;
+}
+
+.article ol li {
+  position: relative;
+  padding: 6px 0 6px 32px;
+  color: var(--text-body);
+  font-size: 16px;
+  line-height: 1.7;
+  counter-increment: ol-counter;
+}
+
+.article ol li::before {
+  content: counter(ol-counter);
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ícones drawer — tom rosé → ouro no hover do item */
+.drawer-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  opacity: 0.85;
+  filter: brightness(0) saturate(100%) invert(52%) sepia(18%) saturate(1200%) hue-rotate(334deg)
+    brightness(95%) contrast(88%);
+  transition: filter var(--transition-slow);
+}
+
+.drawer-item:hover .drawer-icon,
+.drawer-item:focus-visible .drawer-icon {
+  filter: brightness(0) saturate(100%) invert(68%) sepia(28%) saturate(900%) hue-rotate(5deg)
+    brightness(95%) contrast(92%);
+}
+
+/* Share buttons — hover com cor da marca */
+.share-btn[data-brand='whatsapp']:hover {
+  background: #25d366;
+  border-color: #25d366;
+}
+.share-btn[data-brand='telegram']:hover {
+  background: #0088cc;
+  border-color: #0088cc;
+}
+.share-btn[data-brand='facebook']:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+}
+.share-btn[data-brand='x']:hover {
+  background: #000;
+  border-color: #000;
+}
+.share-btn[data-brand='pinterest']:hover {
+  background: #e60023;
+  border-color: #e60023;
+}
+.share-btn[data-brand='email']:hover {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+.share-btn:hover img {
+  filter: brightness(0) invert(1);
+}

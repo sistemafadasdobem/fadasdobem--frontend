@@ -1,0 +1,24 @@
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+  border: 2px solid var(--surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--green-deep);
+  flex-shrink: 0;
+}
+
+.live {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--surface);
+}

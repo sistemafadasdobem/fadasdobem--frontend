@@ -1,0 +1,1 @@
+export { OrnamentDivider } from './OrnamentDivider';

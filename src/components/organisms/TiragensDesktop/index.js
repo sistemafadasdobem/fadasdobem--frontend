@@ -1,0 +1,1 @@
+export { TiragensDesktop } from './TiragensDesktop';

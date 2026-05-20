@@ -1,0 +1,60 @@
+.root {
+  margin: 36px 0;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(135, 193, 0, 0.06),
+    rgba(135, 193, 0, 0.06) 6px,
+    var(--bg-alt) 6px,
+    var(--bg-alt) 12px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label {
+  color: var(--red);
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.caption {
+  margin: 14px 0 0;
+  padding: 0 20px;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.55;
+}
+
+.captionStrong {
+  font-weight: 600;
+  color: var(--text-2);
+  font-style: normal;
+}
+
+@media (max-width: 768px) {
+  .root {
+    margin: 28px -4px;
+  }
+
+  .photo {
+    border-radius: 14px;
+  }
+
+  .caption {
+    font-size: 13px;
+    margin-top: 10px;
+    padding: 0 12px;
+  }
+}

@@ -1,0 +1,1049 @@
+/* Desktop carrossel — espelho de html/tabela_precos_desktop_carrossel.html */
+
+.section {
+  padding: 72px 24px 120px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.overline {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-1);
+  margin: 0 0 16px;
+}
+
+.sectionTitle em {
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+.sectionSubtitle {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-3);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Mobile carousel (≤760px): html/tabela_precos_mobile.html ───────────── */
+.carouselMobile {
+  display: none;
+  position: relative;
+  flex-direction: column;
+  margin-top: 8px;
+  padding: 24px 0 4px;
+}
+
+.carouselMobileBackdrop {
+  pointer-events: none;
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  background: #f5e8d8;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.mobileTrack {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  gap: 14px;
+  padding: 16px 60px 24px;
+  position: relative;
+  z-index: 1;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobileTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.mobileTrackDragging {
+  cursor: grabbing;
+}
+
+.mobileSlot {
+  position: relative;
+  flex: 0 0 240px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.badgeMobile {
+  top: -10px;
+  padding: 5px 16px;
+}
+
+.mobilePackCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 24px 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(154, 140, 126, 0.1);
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.mobilePackCard .cardIcon {
+  margin-bottom: 0;
+}
+
+.mobileCardHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.mobileCardHeadIconWrap {
+  flex-shrink: 0;
+}
+
+.mobileCardHeadInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileCardMinutes {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.mobilePackCard.featured .mobileCardMinutes {
+  color: var(--surface);
+}
+
+.mobileCardModality {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.mobilePackCard.featured .mobileCardModality {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.mobilePackCard:not(.featured) .priceCurrency {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-3);
+  vertical-align: baseline;
+}
+
+.mobilePackCard .priceBlock {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.mobileSlotActive .mobilePackCard:not(.featured):hover .priceValue,
+.mobileSlotActive .mobilePackCard:not(.featured):hover .priceCents {
+  color: var(--green-dark);
+}
+
+.mobilePricePerMin {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.mobileCardCopy {
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.mobilePackCard .sessaoUnica svg {
+  opacity: 0.95;
+}
+
+.mobilePackCta {
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+/* Faixa verde no topo só no mobile pack (desktop usa .card) */
+.mobilePackCard:not(.featured)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 2;
+}
+
+.mobileSlotActive .mobilePackCard:not(.featured):hover::before {
+  transform: scaleX(1);
+}
+
+.mobileSlotActive .mobilePackCard:not(.featured) {
+  border-color: var(--green);
+  box-shadow:
+    0 16px 36px rgba(135, 193, 0, 0.18),
+    0 4px 10px rgba(154, 140, 126, 0.1);
+}
+
+.mobileSlotActive .mobilePackCard:not(.featured):hover {
+  transform: translateY(-6px);
+  border-color: var(--green);
+  box-shadow:
+    0 16px 36px rgba(135, 193, 0, 0.2),
+    0 4px 10px rgba(154, 140, 126, 0.1);
+}
+
+.mobileSlotActive .mobilePackCard.featured:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 24px 56px rgba(229, 36, 68, 0.42),
+    0 8px 18px rgba(229, 36, 68, 0.28);
+}
+
+.mobileSlotActive .mobilePackCard:not(.featured) .mobilePackCta {
+  background: var(--green);
+  color: var(--surface);
+  border-color: var(--green);
+}
+
+.mobileSlotActive .mobilePackCard:not(.featured):hover .mobilePackCta {
+  background: var(--red);
+  color: var(--surface);
+  border-color: var(--red);
+}
+
+.mobilePackCard:not(.featured) .cardCta {
+  background: var(--border-soft);
+  color: var(--text-1);
+  border: 1.5px solid var(--border);
+}
+
+.mobileSlot:not(.mobileSlotActive) .mobilePackCard:not(.featured) {
+  border-color: var(--border);
+  box-shadow: 0 6px 20px rgba(154, 140, 126, 0.1);
+}
+
+.mobileSlot:not(.mobileSlotActive) .mobilePackCard:not(.featured):hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: 0 6px 20px rgba(154, 140, 126, 0.1);
+}
+
+.mobileSlot:not(.mobileSlotActive) .mobilePackCard:not(.featured)::before {
+  transform: scaleX(0) !important;
+}
+
+.mobileSlot:not(.mobileSlotActive) .mobilePackCard.featured:hover {
+  transform: none;
+  box-shadow:
+    0 16px 40px rgba(229, 36, 68, 0.28),
+    0 6px 14px rgba(229, 36, 68, 0.2);
+}
+
+.mobileDots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 0 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.mobileDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-soft);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mobileDot:hover:not(.mobileDotActive) {
+  background: var(--text-muted-light);
+}
+
+.mobileDot:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.mobileDot.mobileDotActive {
+  width: 28px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--red);
+}
+
+/* “— ou —” e cards extras (mobile) — escondidos no desktop */
+.moreOuLabel {
+  display: none;
+  grid-column: 1 / -1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.carouselStage {
+  position: relative;
+  height: 600px;
+  margin-top: 32px;
+  margin-bottom: 0;
+  perspective: 1400px;
+}
+
+.cardSlot {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: 300px;
+  margin-left: -150px;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.85, 0.2, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0) scale(0.65);
+  z-index: 1;
+  filter: blur(2px);
+}
+
+.slotActive {
+  opacity: 1;
+  transform: translateX(0) scale(1.06);
+  z-index: 10;
+  pointer-events: auto;
+  filter: blur(0);
+}
+
+.slotPrev {
+  opacity: 0.55;
+  transform: translateX(-280px) scale(0.86);
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: blur(0.5px);
+}
+
+.slotNext {
+  opacity: 0.55;
+  transform: translateX(280px) scale(0.86);
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: blur(0.5px);
+}
+
+.slotPrev:hover,
+.slotNext:hover {
+  opacity: 0.85;
+}
+
+.slotFarPrev {
+  opacity: 0.18;
+  transform: translateX(-480px) scale(0.7);
+  z-index: 2;
+  filter: blur(2px);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.slotFarNext {
+  opacity: 0.18;
+  transform: translateX(480px) scale(0.7);
+  z-index: 2;
+  filter: blur(2px);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(154, 140, 126, 0.08);
+  min-height: 460px;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 2;
+}
+
+.slotActive .card:not(.featured):hover::before {
+  transform: scaleX(1);
+}
+
+.slotActive .card:not(.featured) {
+  box-shadow: 0 24px 60px rgba(135, 193, 0, 0.16), 0 8px 20px rgba(154, 140, 126, 0.1);
+  border-color: var(--green);
+}
+
+.slotActive .card:not(.featured):hover {
+  transform: translateY(-8px);
+  border-color: var(--green);
+  box-shadow: 0 20px 48px rgba(135, 193, 0, 0.2), 0 6px 14px rgba(154, 140, 126, 0.1);
+}
+
+.featured {
+  background: var(--grad-hero-red);
+  border-color: var(--red-deep);
+  color: var(--surface);
+  box-shadow: 0 16px 40px rgba(229, 36, 68, 0.28), 0 4px 12px rgba(229, 36, 68, 0.18);
+}
+
+.slotActive .card.featured {
+  box-shadow: 0 32px 70px rgba(229, 36, 68, 0.42), 0 10px 24px rgba(229, 36, 68, 0.28);
+}
+
+.slotActive .card.featured:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 36px 80px rgba(229, 36, 68, 0.48), 0 12px 28px rgba(229, 36, 68, 0.32);
+}
+
+.featured::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(
+    circle at top right,
+    rgba(227, 204, 126, 0.45) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.badgeDestaque {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--text-on-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(200, 168, 64, 0.4);
+  z-index: 12;
+}
+
+.cardIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  position: relative;
+  margin-bottom: 20px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(229, 36, 68, 0.08),
+      rgba(229, 36, 68, 0.08) 4px,
+      var(--bg) 4px,
+      var(--bg) 8px
+    );
+  border: 1.5px dashed rgba(229, 36, 68, 0.35);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--red);
+}
+
+.cardIconSvg {
+  width: 26px;
+  height: 26px;
+}
+
+.featured .cardIcon {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.1) 4px,
+      rgba(255, 255, 255, 0.05) 4px,
+      rgba(255, 255, 255, 0.05) 8px
+    );
+  border-color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.card:hover .cardIcon {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.featured:hover .cardIcon {
+  transform: scale(1.12) rotate(4deg);
+}
+
+.cardDuration {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-3);
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.featured .cardDuration {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cardModality {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red-dark);
+}
+
+.modItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.modItem svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--red-dark);
+}
+
+.modSep {
+  color: var(--text-muted-light);
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.featured .cardModality {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.featured .cardModality svg {
+  stroke: rgba(255, 255, 255, 0.95);
+}
+
+.featured .modSep {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.priceBlock {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 6px;
+}
+
+.priceCurrency {
+  font-size: 16px;
+  font-weight: 300;
+  vertical-align: super;
+  color: var(--text-3);
+}
+
+.priceValue {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  transition: color 0.32s ease;
+}
+
+.priceCents {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  vertical-align: super;
+  color: var(--text-1);
+  transition: color 0.32s ease;
+}
+
+.card:not(.featured):hover .priceValue {
+  color: var(--green-dark);
+}
+
+.card:not(.featured):hover .priceCents {
+  color: var(--green-dark);
+}
+
+.featured .priceCurrency,
+.featured .priceValue,
+.featured .priceCents {
+  color: var(--surface);
+}
+
+.pricePerMin {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+
+.featured .pricePerMin {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cardDivider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.06);
+  margin: 18px 0;
+}
+
+.featured .cardDivider {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cardCopy {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-3);
+  flex: 1;
+  margin: 0 0 20px;
+}
+
+.featured .cardCopy {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.sessaoUnica {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted-light);
+  margin-bottom: 16px;
+}
+
+.sessaoUnica svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.7;
+}
+
+.featured .sessaoUnica {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.cardCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: var(--r-lg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition:
+    background 0.32s ease,
+    color 0.32s ease,
+    border-color 0.32s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.cardCta:hover .arrow {
+  transform: translateX(4px);
+}
+
+.cardCta:active {
+  transform: scale(0.97);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-weight: 400;
+}
+
+.card:not(.featured) .cardCta {
+  background: var(--border-soft);
+  color: var(--text-1);
+  border: 1.5px solid var(--border);
+}
+
+.slotActive .card:not(.featured) .cardCta {
+  background: var(--green);
+  color: var(--surface);
+  border-color: var(--green);
+}
+
+.slotActive .card:not(.featured):hover .cardCta {
+  background: var(--red);
+  color: var(--surface);
+  border-color: var(--red);
+}
+
+.featured .cardCta {
+  background: var(--surface);
+  color: var(--red);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.featured:hover .cardCta {
+  background: var(--gold);
+  color: var(--text-on-gold);
+}
+
+.carouselDots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  padding-top: 56px;
+  position: relative;
+  z-index: 20;
+}
+
+.carouselDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-soft);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.carouselDot:hover:not(.carouselDotActive) {
+  background: var(--text-muted-light);
+}
+
+.carouselDot:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Ativo: traço (“pill”) vermelho forte — precisa maior especificidade que .carouselDot */
+.carouselDot.carouselDotActive {
+  width: 42px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--red);
+  box-shadow: 0 2px 10px rgba(229, 36, 68, 0.35);
+}
+
+.carouselDot.carouselDotActive:hover {
+  background: var(--red-deep);
+}
+
+.moreOptions {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.moreCard {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--text-1);
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(72, 50, 30, 0.05);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.moreCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--border);
+  box-shadow: 0 8px 22px rgba(72, 50, 30, 0.09);
+}
+
+.moreIcon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--red-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red-deep);
+}
+
+.moreIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.moreCard:hover .moreIcon {
+  background: var(--red-light);
+  color: var(--red-deep);
+}
+
+.moreContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.moreTitle {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+}
+
+.moreDesc {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.moreArrow {
+  flex-shrink: 0;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  color: #c4a990;
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.28s ease;
+}
+
+.moreCard:hover .moreArrow {
+  transform: translateX(4px);
+  color: #a68b72;
+}
+
+@media (max-width: 760px) {
+  /* Desktop 3D: escondido no mobile — ver .carouselMobile. */
+  .desktopOnly {
+    display: none !important;
+  }
+
+  .carouselMobile {
+    display: flex;
+  }
+
+  .section {
+    padding: 32px 20px 88px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 8px;
+  }
+
+  .overline {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-bottom: 10px;
+  }
+
+  .sectionTitle {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .sectionSubtitle {
+    font-size: 13px;
+    line-height: 1.55;
+    max-width: none;
+    padding: 0 8px;
+  }
+
+
+  .moreOuLabel {
+    display: block;
+  }
+
+  .moreOptions {
+    margin-top: 0;
+    padding: 28px 4px 8px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: none;
+  }
+
+  .moreCard {
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    gap: 14px;
+  }
+
+  .moreIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--red);
+  }
+
+  .moreIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .moreCard:hover .moreIcon {
+    background: var(--bg);
+    color: var(--red);
+  }
+
+  .moreTitle {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .moreDesc {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text-muted-light);
+  }
+
+  .moreArrow {
+    font-size: 18px;
+    color: var(--text-muted-light);
+  }
+
+  .moreCard:hover .moreArrow {
+    color: var(--text-muted-light);
+  }
+}
+
+@media (min-width: 761px) {
+  .carouselMobile {
+    display: none !important;
+  }
+
+  .moreOuLabel {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardSlot,
+  .card,
+  .cardCta,
+  .carouselDot,
+  .mobilePackCard,
+  .mobileSlot,
+  .mobileDot,
+  .mobileTrack,
+  .moreCard {
+    transition-duration: 0.01ms;
+  }
+
+  .card:hover .cardIcon,
+  .featured:hover .cardIcon {
+    transform: none;
+  }
+
+  .mobileSlotActive .mobilePackCard:not(.featured):hover,
+  .mobileSlotActive .mobilePackCard.featured:hover {
+    transform: none;
+  }
+}

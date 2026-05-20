@@ -1,0 +1,599 @@
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ornamentGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 36, 68, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(229, 36, 68, 0.08);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+@keyframes starPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(20deg);
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes placeholderPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes dotBounce {
+  0% {
+    transform: scaleY(1);
+  }
+
+  30% {
+    transform: scaleY(0.6);
+  }
+
+  60% {
+    transform: scaleY(1.25);
+  }
+
+  80% {
+    transform: scaleY(0.9);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.section {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.header {
+  padding: 36px 28px 8px;
+  text-align: center;
+  position: relative;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.headerOrnament {
+  margin: 0 auto 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(229, 36, 68, 0.08),
+      rgba(229, 36, 68, 0.08) 4px,
+      var(--bg-alt) 4px,
+      var(--bg-alt) 8px
+    );
+  border: 1.5px dashed rgba(229, 36, 68, 0.35);
+  animation: ornamentGlow 3s ease-in-out infinite;
+}
+
+.header::before,
+.header::after {
+  content: '✦';
+  position: absolute;
+  color: var(--gold);
+  font-size: 14px;
+  opacity: 0.6;
+  top: 90px;
+  animation: starPulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.header::before {
+  left: 24px;
+  animation-delay: 0s;
+}
+
+.header::after {
+  right: 24px;
+  animation-delay: 1.2s;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-1);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  margin: 0;
+}
+
+.carousel {
+  position: relative;
+  margin-top: 8px;
+  padding: 18px 0 4px;
+}
+
+.carouselBackdrop {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  background: var(--bg-alt);
+  opacity: 0.4;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 14px;
+  padding: 14px 60px 22px;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 1;
+  cursor: grab;
+  user-select: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.trackDragging {
+  cursor: grabbing;
+}
+
+.slot {
+  flex: 0 0 240px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  position: relative;
+}
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--gold-soft);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(154, 140, 126, 0.08);
+  display: flex;
+  flex-direction: column;
+  min-height: 432px;
+  transition:
+    box-shadow 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  opacity: 0.72;
+  animation: cardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.cardImg {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(229, 36, 68, 0.08),
+      rgba(229, 36, 68, 0.08) 6px,
+      var(--bg-alt) 6px,
+      var(--bg-alt) 12px
+    );
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: placeholderPulse 2.8s ease-in-out infinite;
+}
+
+.cardImg::after {
+  content: 'ILUSTRAÇÃO  ✦  1 : 1';
+  white-space: pre;
+  text-align: center;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  font-family: var(--font-body);
+}
+
+.cardImgHasAsset::after {
+  display: none;
+}
+
+.cardImgHasAsset {
+  animation: none;
+}
+
+.cardImgEl {
+  object-fit: cover;
+}
+
+.cardBody {
+  padding: 18px 18px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+.cardDesc {
+  font-size: 13px;
+  color: var(--green-deep);
+  font-family: var(--font-body);
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+
+.cardDivider {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  margin: 4px auto;
+  position: relative;
+}
+
+.cardDivider::before {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  color: var(--gold-deep);
+  font-size: 10px;
+  padding: 0 4px;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.ctaPrimary {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--red);
+  color: #fef8ec;
+  border: 1.5px solid var(--gold);
+  transition:
+    background 0.25s ease,
+    transform 0.18s ease,
+    box-shadow 0.25s ease;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaPrimary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  border-radius: inherit;
+  transition: none;
+}
+
+.ctaPrimary:active::after {
+  animation: ripple 0.45s ease-out forwards;
+}
+
+.ctaPrimary:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(106, 153, 0, 0.3);
+}
+
+.ctaPrimary:active {
+  background: var(--green-deep);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.ctaLink {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  transition:
+    color 0.2s ease,
+    letter-spacing 0.2s ease;
+}
+
+.ctaLink:hover {
+  color: var(--red);
+  letter-spacing: 0.12em;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 16px 0 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 0.35s ease,
+    width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: center bottom;
+}
+
+.dotActive {
+  background: var(--gold-deep);
+  width: 22px;
+  border-radius: 4px;
+  animation: dotBounce 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.seeAll {
+  margin: 24px 28px 32px;
+  display: flex;
+  justify-content: center;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+}
+
+.seeAllHidden {
+  display: none;
+}
+
+.seeAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--gold);
+  color: var(--text-1);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.seeAllBtn::before,
+.seeAllBtn::after {
+  content: '✦';
+  color: var(--gold-deep);
+  font-size: 10px;
+  display: inline-block;
+  animation: starPulse 3s ease-in-out infinite;
+}
+
+.seeAllBtn::after {
+  animation-delay: 1.5s;
+}
+
+.seeAllBtn:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(200, 168, 64, 0.22);
+}
+
+.slotActive .card {
+  box-shadow:
+    0 16px 40px rgba(100, 70, 40, 0.18),
+    0 6px 16px rgba(100, 70, 40, 0.1);
+  opacity: 1;
+  animation:
+    cardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    float 4s ease-in-out 0.6s infinite;
+}
+
+.slot[data-i='0'] .card {
+  animation-delay: 0.05s;
+}
+
+.slot[data-i='1'] .card {
+  animation-delay: 0.15s;
+}
+
+.slot[data-i='2'] .card {
+  animation-delay: 0.25s;
+}
+
+.slot[data-i='3'] .card {
+  animation-delay: 0.35s;
+}
+
+.slot[data-i='4'] .card {
+  animation-delay: 0.42s;
+}
+
+.slot[data-i='5'] .card {
+  animation-delay: 0.48s;
+}
+
+.slot[data-i='0'].slotActive .card {
+  animation-delay:
+    0.05s,
+    0.6s;
+}
+
+.slot[data-i='1'].slotActive .card {
+  animation-delay:
+    0.15s,
+    0.6s;
+}
+
+.slot[data-i='2'].slotActive .card {
+  animation-delay:
+    0.25s,
+    0.6s;
+}
+
+.slot[data-i='3'].slotActive .card {
+  animation-delay:
+    0.35s,
+    0.6s;
+}
+
+.slot[data-i='4'].slotActive .card {
+  animation-delay:
+    0.42s,
+    0.6s;
+}
+
+.slot[data-i='5'].slotActive .card {
+  animation-delay:
+    0.48s,
+    0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .seeAll {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .headerOrnament {
+    animation: none;
+    box-shadow: none;
+  }
+
+  .card,
+  .slotActive .card {
+    animation: none;
+    opacity: 1 !important;
+    transform: none;
+  }
+
+  .cardImg {
+    animation: none;
+  }
+
+  .dotActive {
+    animation: none;
+  }
+
+  .seeAllBtn::before,
+  .seeAllBtn::after,
+  .header::before,
+  .header::after {
+    animation: none;
+    opacity: 0.6;
+    transform: none;
+  }
+}

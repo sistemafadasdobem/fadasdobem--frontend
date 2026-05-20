@@ -1,0 +1,140 @@
+.faq {
+  margin: 36px 0 32px;
+}
+
+.title {
+  font-family: var(--font-editorial);
+  font-size: var(--h2-size);
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.intro {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-3);
+  margin: 0 0 28px;
+  line-height: 1.5;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.item[open] {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary {
+  padding: 18px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-editorial);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-1);
+  list-style: none;
+  transition: color var(--transition);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  color: var(--red);
+}
+
+.summary::after {
+  content: '+';
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  color: var(--gold-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.25s ease, background var(--transition), color var(--transition);
+}
+
+.item[open] .summary::after {
+  transform: rotate(45deg);
+  background: var(--red);
+  color: #fff;
+}
+
+.answer {
+  padding: 0 22px 22px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .faq {
+    margin: 22px 0;
+  }
+
+  .title {
+    font-size: 19px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .title::before {
+    display: none !important;
+  }
+
+  .intro {
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+
+  .list {
+    gap: 8px;
+  }
+
+  .item {
+    border-radius: 12px;
+  }
+
+  .summary {
+    padding: 14px 16px;
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .summary::after {
+    width: 22px;
+    height: 22px;
+    font-size: 16px;
+  }
+
+  .answer {
+    padding: 0 16px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}

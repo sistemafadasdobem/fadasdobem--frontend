@@ -1,0 +1,351 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  z-index: 2;
+}
+
+.online,
+.primeira {
+  position: static;
+  gap: 0;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+  }
+
+  .online .marketing,
+  .primeira .marketing {
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .online .btnPrimary::after {
+    content: ' →';
+  }
+}
+
+.marketing {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1.5px solid var(--gold);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.marketing::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(circle, var(--gold-soft) 0%, transparent 65%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.marketing > * {
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  background: var(--red-light);
+  color: var(--red);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 12px;
+}
+
+.liveDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.marketingTitle {
+  font-family: var(--font-editorial);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.avatarsRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0 16px;
+}
+
+.avStack {
+  display: flex;
+}
+
+.av {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+  border: 2px solid var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--green-deep);
+}
+
+.av:first-child {
+  margin-left: 0;
+}
+
+.avLive {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--surface);
+}
+
+.onlineCount {
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.onlineCount strong {
+  font-family: var(--font-display);
+  color: var(--green-dark);
+  font-size: 17px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+  margin: 12px 0 4px;
+}
+
+.priceUnit {
+  font-size: 16px;
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.priceHint {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+
+.features {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.features li {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--text-2);
+  padding-left: 22px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--green-dark);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-snap), transform var(--transition-snap);
+}
+
+.btnPrimary:hover {
+  background: var(--green-dark);
+}
+
+.btnPrimary:active {
+  transform: scale(0.97);
+}
+
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 22px 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sideTitle {
+  font-family: var(--font-editorial);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sideTitle::before {
+  content: '✦';
+  color: var(--gold-deep);
+  font-size: 11px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-1);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.searchInput:focus {
+  border-color: var(--gold-deep);
+}
+
+.searchInput::placeholder {
+  color: var(--text-3);
+}
+
+.catList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-soft);
+  transition: background var(--transition), color var(--transition);
+}
+
+.catList li:last-child .catLink {
+  border-bottom: none;
+}
+
+.catLink:hover {
+  background: var(--bg-alt);
+  color: var(--text-1);
+}
+
+.catLabel {
+  display: inline-flex;
+  align-items: center;
+}
+
+.catDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.catCount {
+  font-size: 11px;
+  color: var(--text-3);
+  background: var(--bg-alt);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+}
+
+.tagCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.tag:hover {
+  border-color: var(--gold);
+  color: var(--text-1);
+}
+
+.hash {
+  color: var(--gold-deep);
+  margin-right: 3px;
+}

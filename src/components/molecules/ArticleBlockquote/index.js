@@ -1,0 +1,1 @@
+export { ArticleBlockquote } from './ArticleBlockquote';

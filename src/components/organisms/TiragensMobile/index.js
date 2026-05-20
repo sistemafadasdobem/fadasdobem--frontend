@@ -1,0 +1,1 @@
+export { TiragensMobile } from './TiragensMobile';

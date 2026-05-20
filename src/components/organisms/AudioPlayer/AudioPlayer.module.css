@@ -1,0 +1,121 @@
+.root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin: 0 0 36px;
+  background: linear-gradient(135deg, var(--bg-alt) 0%, var(--surface) 100%);
+  border: 1px solid var(--gold-soft);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--gold-soft) 0%, transparent 65%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.play {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 1.5px solid var(--gold);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(229, 36, 68, 0.22);
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.meta {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.speed {
+  position: relative;
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-2);
+  min-width: 44px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .root {
+    margin: 0 0 20px;
+    padding: 14px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .label {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+
+  .meta {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .speed {
+    font-size: 11px;
+    padding: 5px 9px;
+    min-width: 36px;
+  }
+}

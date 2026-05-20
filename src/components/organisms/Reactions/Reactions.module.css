@@ -1,0 +1,131 @@
+.root {
+  margin: 20px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.tick {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.list {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  font-family: var(--font-body);
+  white-space: nowrap;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.chip:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(72, 50, 30, 0.08);
+}
+
+.chipActive {
+  border-color: var(--red);
+}
+
+.chipActive .chipLabel {
+  color: var(--red);
+}
+
+.emoji {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.chipLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+@media (max-width: 768px) {
+  .root {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .lead {
+    gap: 0;
+  }
+
+  .tick {
+    display: none;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .list {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 6px 10px;
+    gap: 5px;
+  }
+
+  .chipLabel {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .count {
+    font-size: 11px;
+  }
+
+  .emoji {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,34 @@
+---
+description: Identidade visual Fadas do Bem — tokens, tom e componentes do design system oficial
+globs:
+  - fadasdobem--front/**
+alwaysApply: false
+---
+
+# Fadas do Bem — identidade visual
+
+Fonte canônica: [fadas-design-system](https://github.com/sistemafadasdobem/fadas-design-system) (vendor em `_vendor/fadas-design-system/`).
+
+## Antes de implementar UI
+
+1. Ler `SKILL.md` e `README.md` do design system.
+2. Usar tokens de `src/styles/fadas-tokens.css` — **nunca** hardcodar hex fora dos tokens.
+3. Tipografia: **Playfair** (H1/display), **Lora** (editorial H2–H4), **Lato** (body/UI).
+4. Superfície da página: creme `--bg`, nunca branco puro em fundo global.
+5. CTA vermelho: hover vai para **verde** (`--green-dark`), não escurece o vermelho.
+
+## Atomic Design (front)
+
+- `src/components/atoms/` — CategoryPill, Avatar, OutlineIcon, OrnamentDivider
+- `src/components/molecules/` — PullQuote, ArticleFigure
+- `src/components/organisms/` — Header, Drawer, blocos editoriais do blog
+- `src/components/templates/` — páginas compostas (ex.: BlogPostTemplate)
+
+## Blog post (referência)
+
+UI kit: `_vendor/fadas-design-system/ui_kits/blog/`. Rota demo: `/blog/como-se-preparar-primeira-consulta-tarot`.
+
+## Front — restrições
+
+- Não rodar `npm run build` com `npm run dev` ativo (corrompe `.next/`).
+- Validar com `npm run lint`.

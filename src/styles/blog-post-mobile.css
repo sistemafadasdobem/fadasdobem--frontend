@@ -1,0 +1,44 @@
+/* Blog post — mobile (≤768px), ref: html/blog_post_mobile (1).html */
+
+@media (max-width: 768px) {
+  .article {
+    padding: 0;
+  }
+
+  .article h2 {
+    font-size: 20px;
+    margin: 32px 0 12px;
+    gap: 10px;
+  }
+
+  .article h2::before {
+    width: 20px;
+  }
+
+  .article h3 {
+    font-size: 18px;
+    margin: 24px 0 10px;
+  }
+
+  .article h4 {
+    font-size: 16px;
+    margin: 22px 0 8px;
+  }
+
+  .article p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .article ul li,
+  .article ol li {
+    font-size: 15px;
+  }
+
+  .article ol li::before {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}

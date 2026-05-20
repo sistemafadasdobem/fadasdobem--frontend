@@ -1,0 +1,47 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.btn:hover {
+  border-color: var(--gold);
+  color: var(--text-1);
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.active {
+  background: var(--red-light);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+@media (max-width: 768px) {
+  .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .icon {
+    width: 13px;
+    height: 13px;
+  }
+}
