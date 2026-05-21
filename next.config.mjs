@@ -5,6 +5,8 @@ const upstream =
     : 'http://127.0.0.1:3000';
 
 const nextConfig = {
+  /** Imagem Docker menor e `node server.js` oficial (ver Dockerfile). */
+  output: 'standalone',
   async rewrites() {
     if (typeof process.env.NEXT_PUBLIC_API_URL === 'string' && process.env.NEXT_PUBLIC_API_URL.trim()) {
       return [];

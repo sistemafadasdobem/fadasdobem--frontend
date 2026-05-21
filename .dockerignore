@@ -1,0 +1,24 @@
+# deps & build
+node_modules
+.next
+out
+
+# git / editor
+.git
+.gitignore
+.cursor
+*.md
+
+# local env (use --env-file ou -e no docker run)
+.env
+.env.*
+!.env.example
+
+# docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# misc
+npm-debug.log*
+.DS_Store
